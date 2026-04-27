@@ -1,0 +1,262 @@
+/* === Mister IA — espace apprenants === */
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0a;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+/* Subtle film grain — gives the dark surface texture */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* === Reveal on scroll === */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === Form === */
+.form-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: #f4efe6;
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+  transition: all 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #737373;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgba(255, 107, 53, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.08);
+}
+
+/* === Radio cards === */
+.radio-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  font-size: 15px;
+  color: #d4d4d4;
+  transition: all 0.2s ease;
+}
+
+.radio-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.radio-card input[type='radio'] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.radio-card input[type='radio']:checked {
+  border-color: #ff6b35;
+  background: radial-gradient(circle, #ff6b35 40%, transparent 45%);
+}
+
+.radio-card:has(input:checked) {
+  border-color: rgba(255, 107, 53, 0.45);
+  background: rgba(255, 107, 53, 0.06);
+  color: #f4efe6;
+}
+
+/* === Step indicator === */
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  transition: all 0.3s ease;
+}
+
+.step-dot.active {
+  background: #ff6b35;
+  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.18);
+}
+
+.step-dot.done {
+  background: #ff6b35;
+}
+
+.step-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  min-width: 24px;
+  max-width: 60px;
+}
+
+/* === NPS scale === */
+#nps button {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  color: #d4d4d4;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#nps button:hover {
+  border-color: rgba(255, 107, 53, 0.4);
+  color: #f4efe6;
+}
+
+#nps button.selected {
+  background: #ff6b35;
+  border-color: #ff6b35;
+  color: #0a0a0a;
+}
+
+/* === Tip cards === */
+.tip-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.tip-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tip-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  transform: translateY(-2px);
+}
+
+.tip-card:hover::before {
+  opacity: 1;
+}
+
+.tip-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.tip-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 107, 53, 0.12);
+  color: #ffb89c;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.tip-time {
+  color: #737373;
+}
+
+.tip-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 26px;
+  line-height: 1.15;
+  color: #f4efe6;
+  letter-spacing: -0.01em;
+}
+
+.tip-body {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #a3a3a3;
+}
+
+.tip-body em {
+  color: #f4efe6;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.tip-foot {
+  font-size: 13px;
+  color: #ff6b35;
+  font-weight: 500;
+  margin-top: auto;
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* === Mobile polish === */
+@media (max-width: 640px) {
+  .tip-title {
+    font-size: 22px;
+  }
+
+  #nps button {
+    font-size: 12px;
+  }
+}

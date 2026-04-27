@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Mister IA — Espace apprenants</title>
+    <meta
+      name="description"
+      content="L'espace apprenants de Mister IA — partage ton retour, reçois les meilleurs conseils sur Claude et l'IA, reste connecté entre deux sessions."
+    />
+    <meta property="og:title" content="Mister IA — Espace apprenants" />
+    <meta
+      property="og:description"
+      content="Ton retour compte. Tes conseils Claude & IA aussi."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            },
+            colors: {
+              ink: {
+                950: '#0a0a0a',
+                900: '#111111',
+                800: '#1a1a1a',
+                700: '#262626',
+                500: '#737373',
+                300: '#d4d4d4',
+                100: '#f5f5f5',
+              },
+              accent: {
+                DEFAULT: '#ff6b35',
+                soft: '#ffb89c',
+              },
+              cream: '#f4efe6',
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-ink-950 text-cream font-sans antialiased selection:bg-accent selection:text-ink-950">
+    <!-- Ambient glow -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute top-[-20%] left-[10%] h-[500px] w-[500px] rounded-full bg-accent/20 blur-[160px]"></div>
+      <div class="absolute top-[40%] right-[-10%] h-[600px] w-[600px] rounded-full bg-purple-500/10 blur-[180px]"></div>
+      <div class="absolute bottom-[-20%] left-[30%] h-[500px] w-[500px] rounded-full bg-amber-400/10 blur-[160px]"></div>
+    </div>
+
+    <!-- Grain overlay -->
+    <div class="grain pointer-events-none fixed inset-0 -z-10 opacity-[0.04]"></div>
+
+    <!-- Nav -->
+    <header class="sticky top-0 z-40 border-b border-white/5 bg-ink-950/70 backdrop-blur-xl">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="#" class="flex items-center gap-2 text-sm font-medium tracking-tight">
+          <span class="grid h-7 w-7 place-items-center rounded-lg bg-accent text-ink-950 font-bold">M</span>
+          <span>Mister IA</span>
+        </a>
+        <div class="hidden items-center gap-8 text-sm text-ink-300 md:flex">
+          <a href="#feedback" class="transition hover:text-cream">Ton retour</a>
+          <a href="#conseils" class="transition hover:text-cream">Conseils Claude & IA</a>
+          <a href="#newsletter" class="transition hover:text-cream">Newsletter</a>
+        </div>
+        <a
+          href="#feedback"
+          class="rounded-full bg-cream px-4 py-2 text-sm font-medium text-ink-950 transition hover:bg-accent"
+        >
+          Partager mon retour
+        </a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative mx-auto max-w-6xl px-6 pt-24 pb-32 md:pt-32 md:pb-40">
+      <div class="reveal mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-ink-300">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+        </span>
+        Espace réservé aux apprenants Mister IA
+      </div>
+
+      <h1 class="reveal max-w-4xl text-5xl font-medium leading-[1.05] tracking-tight md:text-7xl lg:text-[5.5rem]">
+        Ton retour <em class="font-serif italic text-accent">façonne</em> la prochaine session.
+      </h1>
+
+      <p class="reveal mt-8 max-w-2xl text-lg leading-relaxed text-ink-300 md:text-xl">
+        Cet espace est à toi. Partage ce qui a marché, ce qui t'a freiné, ce que tu veux explorer.
+        En échange, tu repars avec les conseils Claude & IA les plus utiles, livrés sans bruit.
+      </p>
+
+      <div class="reveal mt-12 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="#feedback"
+          class="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-ink-950 transition hover:bg-cream"
+        >
+          Donner mon retour
+          <svg class="h-4 w-4 transition group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a
+          href="#conseils"
+          class="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-6 py-3.5 text-sm font-medium text-cream transition hover:bg-white/[0.06]"
+        >
+          Lire les derniers conseils
+        </a>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="reveal mt-24 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/5 bg-white/5 md:grid-cols-4">
+        <div class="bg-ink-950 p-6">
+          <div class="font-serif text-4xl text-accent">2 min</div>
+          <div class="mt-1 text-sm text-ink-300">pour partager ton retour</div>
+        </div>
+        <div class="bg-ink-950 p-6">
+          <div class="font-serif text-4xl text-accent">1×</div>
+          <div class="mt-1 text-sm text-ink-300">conseil pratique par semaine</div>
+        </div>
+        <div class="bg-ink-950 p-6">
+          <div class="font-serif text-4xl text-accent">0</div>
+          <div class="mt-1 text-sm text-ink-300">spam, jamais</div>
+        </div>
+        <div class="bg-ink-950 p-6">
+          <div class="font-serif text-4xl text-accent">100%</div>
+          <div class="mt-1 text-sm text-ink-300">lu personnellement par Solal</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback form -->
+    <section id="feedback" class="relative mx-auto max-w-6xl px-6 py-24">
+      <div class="grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+        <div class="reveal">
+          <div class="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-accent">
+            01 — Ton retour
+          </div>
+          <h2 class="text-4xl font-medium leading-[1.1] tracking-tight md:text-5xl">
+            Trois questions.<br />
+            <em class="font-serif italic text-ink-300">Le reste, c'est à toi.</em>
+          </h2>
+          <p class="mt-6 text-ink-300 leading-relaxed">
+            Pas de formulaire labyrinthique. On va à l'essentiel : ce que tu retiens, ce qui te bloque encore,
+            ce que tu veux qu'on creuse la prochaine fois. Tes mots construisent le programme.
+          </p>
+
+          <ul class="mt-8 space-y-3 text-sm text-ink-300">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 grid h-5 w-5 place-items-center rounded-full bg-accent/20 text-accent">✓</span>
+              <span>Tes réponses arrivent directement à Solal — aucun intermédiaire.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 grid h-5 w-5 place-items-center rounded-full bg-accent/20 text-accent">✓</span>
+              <span>Tu peux rester anonyme : le nom et l'email sont optionnels.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 grid h-5 w-5 place-items-center rounded-full bg-accent/20 text-accent">✓</span>
+              <span>Une réponse personnelle sous 48h ouvrées si tu laisses ton email.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Form card -->
+        <form
+          id="feedbackForm"
+          class="reveal relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-6 backdrop-blur md:p-10"
+          action="https://formspree.io/f/REPLACE_WITH_YOUR_FORMSPREE_ID"
+          method="POST"
+          novalidate
+        >
+          <!-- Step indicator -->
+          <div class="mb-8 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="step-dot active" data-dot="1"></div>
+              <div class="step-line"></div>
+              <div class="step-dot" data-dot="2"></div>
+              <div class="step-line"></div>
+              <div class="step-dot" data-dot="3"></div>
+            </div>
+            <div id="stepLabel" class="text-xs text-ink-500">Étape 1 / 3</div>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="form-step" data-step="1">
+            <label class="mb-3 block text-sm font-medium text-cream">
+              Quelle session as-tu suivie ?
+            </label>
+            <div class="grid gap-2">
+              <label class="radio-card">
+                <input type="radio" name="session" value="Formation Claude" required />
+                <span>Formation Claude</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="session" value="Formation IA générative" />
+                <span>Formation IA générative</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="session" value="Coaching individuel" />
+                <span>Coaching individuel</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="session" value="Autre" />
+                <span>Autre / je préfère préciser</span>
+              </label>
+            </div>
+
+            <div class="mt-6">
+              <label class="mb-3 block text-sm font-medium text-cream">
+                Sur 10, recommanderais-tu cette session ?
+              </label>
+              <div id="nps" class="grid grid-cols-11 gap-1">
+                <!-- generated by JS -->
+              </div>
+              <input type="hidden" name="recommandation" id="npsValue" />
+              <div class="mt-2 flex justify-between text-xs text-ink-500">
+                <span>Pas du tout</span>
+                <span>Sans hésiter</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="form-step hidden" data-step="2">
+            <label class="mb-3 block text-sm font-medium text-cream">
+              Qu'est-ce qui t'a le plus servi ?
+            </label>
+            <textarea
+              name="positif"
+              rows="3"
+              placeholder="Une phrase suffit. La plus honnête possible."
+              class="form-input"
+            ></textarea>
+
+            <label class="mt-6 mb-3 block text-sm font-medium text-cream">
+              Qu'est-ce qui t'a freiné, manqué, ou frustré ?
+            </label>
+            <textarea
+              name="frein"
+              rows="3"
+              placeholder="C'est ici que tu m'aides vraiment à progresser."
+              class="form-input"
+            ></textarea>
+
+            <label class="mt-6 mb-3 block text-sm font-medium text-cream">
+              Que veux-tu qu'on creuse la prochaine fois ?
+            </label>
+            <textarea
+              name="suite"
+              rows="2"
+              placeholder="Un sujet, un cas d'usage, une question qui te trotte dans la tête."
+              class="form-input"
+            ></textarea>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="form-step hidden" data-step="3">
+            <p class="mb-6 text-sm text-ink-300">
+              Optionnel — mais c'est ici que la suite commence. Laisse ton email pour recevoir
+              les conseils Claude & IA et que je puisse te répondre.
+            </p>
+            <label class="mb-3 block text-sm font-medium text-cream">Prénom</label>
+            <input type="text" name="prenom" placeholder="Comment tu veux que je t'appelle ?" class="form-input" />
+
+            <label class="mt-6 mb-3 block text-sm font-medium text-cream">Email</label>
+            <input type="email" name="email" placeholder="ton@email.com" class="form-input" />
+
+            <label class="mt-8 flex items-start gap-3 cursor-pointer text-sm text-ink-300">
+              <input type="checkbox" name="newsletter" value="oui" class="mt-1 accent-accent" checked />
+              <span>
+                Je veux recevoir <strong class="text-cream">Le Café Mister IA</strong> — un mail par semaine, le lundi, avec un conseil Claude / IA actionnable. Désinscription en un clic.
+              </span>
+            </label>
+
+            <!-- Honeypot -->
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <!-- Nav buttons -->
+          <div class="mt-10 flex items-center justify-between">
+            <button
+              type="button"
+              id="prevBtn"
+              class="text-sm text-ink-300 transition hover:text-cream disabled:opacity-30 disabled:hover:text-ink-300"
+              disabled
+            >
+              ← Précédent
+            </button>
+            <button
+              type="button"
+              id="nextBtn"
+              class="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-ink-950 transition hover:bg-cream"
+            >
+              Continuer
+              <svg class="h-4 w-4 transition group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button
+              type="submit"
+              id="submitBtn"
+              class="hidden inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-ink-950 transition hover:bg-cream"
+            >
+              Envoyer mon retour
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none">
+                <path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Success state -->
+        <div id="formSuccess" class="reveal hidden lg:col-start-2">
+          <div class="rounded-3xl border border-accent/30 bg-accent/5 p-10 text-center">
+            <div class="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-full bg-accent text-ink-950">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-3xl">Merci, vraiment.</h3>
+            <p class="mt-4 text-ink-300">
+              Ton retour est arrivé. Je le lis personnellement dans la journée.
+              Si tu as laissé ton email, tu reçois le prochain Café Mister IA lundi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conseils Claude & IA -->
+    <section id="conseils" class="relative mx-auto max-w-6xl px-6 py-24">
+      <div class="reveal mb-16 max-w-3xl">
+        <div class="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-accent">
+          02 — Conseils Claude & IA
+        </div>
+        <h2 class="text-4xl font-medium leading-[1.1] tracking-tight md:text-5xl">
+          Les conseils que <em class="font-serif italic text-ink-300">j'aurais voulu lire</em>
+          il y a deux ans.
+        </h2>
+        <p class="mt-6 text-ink-300 leading-relaxed">
+          Pas de gourou de l'IA, pas de threads à rallonge. Des principes simples, testés en formation,
+          qui font la différence entre une IA-gadget et une IA-collaborateur.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Tip 1 -->
+        <article class="tip-card reveal">
+          <div class="tip-meta">
+            <span class="tip-tag">Prompting</span>
+            <span class="tip-time">3 min</span>
+          </div>
+          <h3 class="tip-title">Le contexte avant la commande.</h3>
+          <p class="tip-body">
+            La plupart des prompts ratés ne précisent ni à qui s'adresse le résultat, ni dans quelle situation tu es.
+            Donne d'abord <em>qui tu es, à qui tu parles, et quel est l'enjeu</em>. La demande devient évidente.
+          </p>
+          <div class="tip-foot">→ Conseil n°01</div>
+        </article>
+
+        <!-- Tip 2 -->
+        <article class="tip-card reveal">
+          <div class="tip-meta">
+            <span class="tip-tag">Workflow</span>
+            <span class="tip-time">5 min</span>
+          </div>
+          <h3 class="tip-title">Demande à Claude de réfléchir avant de répondre.</h3>
+          <p class="tip-body">
+            Pour les sujets non-triviaux (analyse, décision, code), commence ton prompt par
+            <em>« avant de répondre, liste les options et leurs limites »</em>.
+            Tu passes d'une réponse plate à un raisonnement.
+          </p>
+          <div class="tip-foot">→ Conseil n°02</div>
+        </article>
+
+        <!-- Tip 3 -->
+        <article class="tip-card reveal">
+          <div class="tip-meta">
+            <span class="tip-tag">Claude</span>
+            <span class="tip-time">4 min</span>
+          </div>
+          <h3 class="tip-title">Les Projets Claude : ton cerveau augmenté.</h3>
+          <p class="tip-body">
+            Crée un Projet par client, par sujet, par dossier en cours. Charge tes documents de référence dedans.
+            Tu n'as plus à recoller le contexte à chaque conversation — Claude le porte pour toi.
+          </p>
+          <div class="tip-foot">→ Conseil n°03</div>
+        </article>
+
+        <!-- Tip 4 -->
+        <article class="tip-card reveal">
+          <div class="tip-meta">
+            <span class="tip-tag">Posture</span>
+            <span class="tip-time">2 min</span>
+          </div>
+          <h3 class="tip-title">Itère. Ne réécris pas.</h3>
+          <p class="tip-body">
+            Première version médiocre ? Réponds <em>« reformule en plus direct, garde les chiffres »</em>
+            au lieu de relancer un prompt vierge. Tu construis avec Claude, tu ne le briefes pas dix fois.
+          </p>
+          <div class="tip-foot">→ Conseil n°04</div>
+        </article>
+
+        <!-- Tip 5 -->
+        <article class="tip-card reveal">
+          <div class="tip-meta">
+            <span class="tip-tag">Prompting</span>
+            <span class="tip-time">3 min</span>
+          </div>
+          <h3 class="tip-title">L'exemple vaut mille consignes.</h3>
+          <p class="tip-body">
+            Tu veux un mail dans <em>ton</em> style ? Colle un mail que tu as déjà envoyé et écris simplement
+            <em>« même style, mais pour [contexte] »</em>. Claude n'imite pas un style décrit ; il imite un style montré.
+          </p>
+          <div class="tip-foot">→ Conseil n°05</div>
+        </article>
+
+        <!-- Tip 6 -->
+        <article class="tip-card reveal">
+          <div class="tip-meta">
+            <span class="tip-tag">Vigilance</span>
+            <span class="tip-time">3 min</span>
+          </div>
+          <h3 class="tip-title">Vérifie les chiffres. Toujours.</h3>
+          <p class="tip-body">
+            L'IA reste faillible sur les faits récents et les chiffres précis. Pour tout ce qui se cite ou s'engage,
+            demande à Claude <em>la source</em>, ou recoupe en deux clics. Ta crédibilité, c'est toi.
+          </p>
+          <div class="tip-foot">→ Conseil n°06</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" class="relative mx-auto max-w-6xl px-6 py-24">
+      <div class="reveal overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-accent/10 via-transparent to-purple-500/10 p-10 md:p-16">
+        <div class="grid items-center gap-10 lg:grid-cols-[1.5fr_1fr]">
+          <div>
+            <div class="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-accent">
+              03 — Le Café Mister IA
+            </div>
+            <h2 class="text-4xl font-medium leading-[1.05] tracking-tight md:text-5xl">
+              Un lundi.<br />
+              <em class="font-serif italic text-ink-300">Un conseil. Un café.</em>
+            </h2>
+            <p class="mt-6 max-w-xl text-ink-300 leading-relaxed">
+              Une newsletter courte, lue en deux gorgées : un conseil Claude ou IA testé en formation,
+              un cas d'usage concret, et c'est tout. Pas de remplissage.
+            </p>
+          </div>
+
+          <form
+            id="newsletterForm"
+            class="space-y-3"
+            action="https://formspree.io/f/REPLACE_WITH_YOUR_FORMSPREE_ID"
+            method="POST"
+          >
+            <input type="hidden" name="_subject" value="Inscription Newsletter Mister IA" />
+            <input type="hidden" name="origine" value="newsletter-section" />
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="ton@email.com"
+              class="form-input"
+            />
+            <button
+              type="submit"
+              class="w-full rounded-full bg-cream px-6 py-3.5 text-sm font-medium text-ink-950 transition hover:bg-accent"
+            >
+              S'abonner — c'est gratuit
+            </button>
+            <p id="newsletterMsg" class="hidden text-center text-xs text-accent"></p>
+            <p class="text-center text-xs text-ink-500">
+              Désinscription en un clic. Aucun partage de ton email.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 px-6 py-16">
+      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+        <div>
+          <div class="flex items-center gap-2 text-sm font-medium">
+            <span class="grid h-7 w-7 place-items-center rounded-lg bg-accent text-ink-950 font-bold">M</span>
+            <span>Mister IA</span>
+          </div>
+          <p class="mt-4 max-w-md text-sm text-ink-500">
+            Solal Canipelle — formation et coaching à Claude et à l'IA générative pour celles et ceux
+            qui veulent reprendre la main sur leur outil de travail.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 text-sm text-ink-300 md:items-end">
+          <a href="mailto:solal.canipelle@gmail.com" class="transition hover:text-cream">
+            solal.canipelle@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/solal-canipelle/" target="_blank" rel="noopener" class="transition hover:text-cream">
+            LinkedIn → Solal Canipelle
+          </a>
+          <span class="text-ink-500">© 2026 Mister IA. Tous droits réservés.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
